@@ -1,0 +1,445 @@
+[
+  {
+    "id": "faster",
+    "name": "FASTER",
+    "operator": "FASTER Consortium",
+    "legs": [
+      [[-124.41, 43.12], [139.96, 34.97]],
+      [[139.96, 34.97], [121.44, 25.17]]
+    ]
+  },
+  {
+    "id": "unity",
+    "name": "Unity",
+    "operator": "Unity Consortium",
+    "legs": [
+      [[-118.39, 33.84], [139.96, 34.97]]
+    ]
+  },
+  {
+    "id": "jupiter",
+    "name": "JUPITER",
+    "operator": "JUPITER Consortium",
+    "legs": [
+      [[-118.40, 33.86], [139.97, 35.03], [136.83, 34.33], [122.95, 14.11]]
+    ]
+  },
+  {
+    "id": "ncp",
+    "name": "New Cross Pacific (NCP)",
+    "operator": "NCP Consortium",
+    "legs": [
+      [[-123.96, 45.20], [139.97, 35.03], [129.08, 35.10], [121.93, 30.89]],
+      [[139.97, 35.03], [121.82, 24.86]]
+    ]
+  },
+  {
+    "id": "plcn",
+    "name": "Pacific Light Cable Network (PLCN)",
+    "operator": "Google / Meta",
+    "legs": [
+      [[-118.43, 33.92], [121.82, 24.86]],
+      [[121.82, 24.86], [121.56, 15.76]]
+    ]
+  },
+  {
+    "id": "sea-us",
+    "name": "SEA-US",
+    "operator": "SEA-US Consortium",
+    "legs": [
+      [[-118.40, 33.86], [-158.22, 21.47], [144.69, 13.46], [125.61, 7.07], [124.84, 1.48]]
+    ]
+  },
+  {
+    "id": "japan-us-hi",
+    "name": "Japan-US CN / Hawaiki-Guam",
+    "operator": "Japan-US Consortium",
+    "legs": [
+      [[-158.12, 21.33], [144.69, 13.46], [139.97, 35.03]]
+    ]
+  },
+  {
+    "id": "jga-pacific",
+    "name": "JGA-South / JGA-North",
+    "operator": "RTI / AARNet / Google",
+    "legs": [
+      [[151.28, -33.90], [144.69, 13.46], [139.97, 35.03]]
+    ]
+  },
+  {
+    "id": "southern-cross-next",
+    "name": "Southern Cross NEXT",
+    "operator": "Southern Cross",
+    "legs": [
+      [[151.28, -33.90], [174.76, -36.85], [178.44, -18.14], [-158.12, 21.33], [-118.40, 33.86]]
+    ]
+  },
+  {
+    "id": "hawaiki-trunk",
+    "name": "Hawaiki",
+    "operator": "BW Digital",
+    "legs": [
+      [[151.28, -33.90], [174.58, -36.10], [-158.12, 21.33], [-123.96, 45.20]]
+    ]
+  },
+  {
+    "id": "tga-trunk",
+    "name": "Tasman Global Access (TGA)",
+    "operator": "Spark / Telstra / One NZ",
+    "legs": [
+      [[151.28, -33.90], [174.87, -37.80]]
+    ]
+  },
+  {
+    "id": "tonga-samoa",
+    "name": "Tonga Cable / Tui-Samoa",
+    "operator": "TCL / SSCC",
+    "legs": [
+      [[178.44, -18.14], [-175.20, -21.14]],
+      [[178.44, -18.14], [-171.77, -13.83]]
+    ]
+  },
+  {
+    "id": "coral-sea",
+    "name": "Coral Sea Cable System",
+    "operator": "Vocus",
+    "legs": [
+      [[151.28, -33.90], [147.18, -9.44], [159.95, -9.43]]
+    ]
+  },
+  {
+    "id": "indigo-west",
+    "name": "INDIGO-West",
+    "operator": "INDIGO Consortium",
+    "legs": [
+      [[115.75, -31.95], [106.82, -6.10], [103.85, 1.26]]
+    ]
+  },
+  {
+    "id": "indigo-central",
+    "name": "INDIGO-Central",
+    "operator": "INDIGO Consortium",
+    "legs": [
+      [[115.75, -31.95], [151.28, -33.90]]
+    ]
+  },
+  {
+    "id": "asc",
+    "name": "Australia-Singapore Cable (ASC)",
+    "operator": "Vocus",
+    "legs": [
+      [[115.75, -31.95], [105.69, -10.49], [106.82, -6.10], [103.85, 1.26]]
+    ]
+  },
+  {
+    "id": "oac",
+    "name": "Oman Australia Cable (OAC)",
+    "operator": "SUB.CO",
+    "legs": [
+      [[115.75, -31.95], [57.88, 23.71]]
+    ]
+  },
+  {
+    "id": "apg",
+    "name": "Asia Pacific Gateway (APG)",
+    "operator": "APG Consortium",
+    "legs": [
+      [[103.85, 1.26], [103.33, 3.81], [108.22, 16.07], [114.23, 22.24], [121.85, 31.48], [129.08, 35.10], [136.83, 34.33], [139.96, 34.97]]
+    ]
+  },
+  {
+    "id": "sjc2",
+    "name": "SJC2",
+    "operator": "SJC2 Consortium",
+    "legs": [
+      [[103.85, 1.26], [100.60, 7.20], [109.23, 13.78], [114.23, 22.24], [120.66, 22.26], [129.08, 35.10], [139.96, 34.97]]
+    ]
+  },
+  {
+    "id": "ase",
+    "name": "Asia Submarine-cable Express (ASE)",
+    "operator": "NTT / PLDT / StarHub",
+    "legs": [
+      [[103.85, 1.26], [114.23, 22.24], [122.95, 14.11], [139.97, 35.03]]
+    ]
+  },
+  {
+    "id": "mist",
+    "name": "MIST",
+    "operator": "NTT",
+    "legs": [
+      [[72.82, 19.07], [80.28, 13.05], [103.63, 1.32]]
+    ]
+  },
+  {
+    "id": "bbg",
+    "name": "Bay of Bengal Gateway (BBG)",
+    "operator": "BBG Consortium",
+    "legs": [
+      [[56.35, 25.12], [72.82, 19.07], [79.84, 6.93], [100.28, 5.42], [103.85, 1.26]]
+    ]
+  },
+  {
+    "id": "sea-me-we-5",
+    "name": "SEA-ME-WE 5",
+    "operator": "SEA-ME-WE 5 Consortium",
+    "legs": [
+      [[5.93, 43.11], [15.09, 37.50], [29.88, 31.20]],
+      [[32.55, 29.95], [38.06, 24.09], [43.15, 11.59], [67.01, 24.86], [80.55, 5.95], [102.25, 2.19], [103.63, 1.32]]
+    ]
+  },
+  {
+    "id": "sea-me-we-6",
+    "name": "SEA-ME-WE 6",
+    "operator": "SEA-ME-WE 6 Consortium",
+    "legs": [
+      [[5.36, 43.29], [32.30, 31.26]],
+      [[32.55, 29.95], [38.06, 24.09], [43.15, 11.59], [72.82, 19.07], [80.28, 13.05], [103.85, 1.26]]
+    ]
+  },
+  {
+    "id": "peace",
+    "name": "PEACE Cable",
+    "operator": "PEACE Cable International",
+    "legs": [
+      [[5.36, 43.29], [29.88, 31.20]],
+      [[32.55, 29.95], [43.15, 11.59], [39.67, -4.05]],
+      [[43.15, 11.59], [67.00, 24.85], [103.85, 1.26]]
+    ]
+  },
+  {
+    "id": "blue-raman",
+    "name": "Blue-Raman",
+    "operator": "Google / Sparkle",
+    "legs": [
+      [[8.93, 44.40], [13.36, 38.12], [34.77, 32.08]],
+      [[35.00, 29.52], [39.17, 21.49], [43.15, 11.59], [54.10, 17.01], [72.82, 19.07]]
+    ]
+  },
+  {
+    "id": "mednautilus",
+    "name": "MedNautilus",
+    "operator": "Sparkle",
+    "legs": [
+      [[15.09, 37.50], [23.65, 37.94], [28.98, 41.01]],
+      [[23.65, 37.94], [34.77, 32.08]]
+    ]
+  },
+  {
+    "id": "2africa",
+    "name": "2Africa",
+    "operator": "2Africa Consortium",
+    "legs": [
+      [[-4.55, 50.83], [-9.33, 38.68], [-15.42, 28.12], [-17.44, 14.69], [-4.01, 5.30], [-0.19, 5.55], [3.40, 6.42], [13.23, -8.83], [18.42, -33.92], [31.76, -28.96], [32.58, -25.97], [39.28, -6.82], [39.67, -4.05], [43.15, 11.59], [39.17, 21.49], [32.55, 29.95]],
+      [[32.30, 31.26], [5.36, 43.29], [2.18, 41.38], [-9.33, 38.68]]
+    ]
+  },
+  {
+    "id": "2africa-pearls",
+    "name": "2Africa PEARLS",
+    "operator": "2Africa Consortium",
+    "legs": [
+      [[43.15, 11.59], [54.10, 17.01], [57.88, 23.71], [54.37, 24.49], [51.53, 25.29], [67.01, 24.86], [72.82, 19.07]]
+    ]
+  },
+  {
+    "id": "equiano",
+    "name": "Equiano",
+    "operator": "Google",
+    "legs": [
+      [[-9.10, 38.44], [1.23, 6.13], [3.40, 6.42], [14.52, -22.68], [18.42, -33.92]]
+    ]
+  },
+  {
+    "id": "wacs",
+    "name": "WACS",
+    "operator": "WACS Consortium",
+    "legs": [
+      [[-3.00, 51.22], [-9.10, 38.64], [-15.42, 28.12], [-4.01, 5.30], [-0.19, 5.55], [3.40, 6.42], [13.23, -8.83], [14.52, -22.68], [18.42, -33.92]]
+    ]
+  },
+  {
+    "id": "eassy",
+    "name": "EASSy",
+    "operator": "EASSy Consortium",
+    "legs": [
+      [[31.76, -28.96], [32.58, -25.97], [39.28, -6.82], [39.67, -4.05], [45.34, 2.04], [43.15, 11.59], [37.22, 19.62]]
+    ]
+  },
+  {
+    "id": "metiss",
+    "name": "METISS",
+    "operator": "METISS Consortium",
+    "legs": [
+      [[31.03, -29.86], [46.99, -25.03], [57.50, -20.16], [39.67, -4.05]]
+    ]
+  },
+  {
+    "id": "safe",
+    "name": "SAFE",
+    "operator": "SAFE Consortium",
+    "legs": [
+      [[18.42, -33.92], [31.76, -28.96], [55.27, -21.01], [57.49, -20.51], [76.24, 9.97], [100.28, 5.42]]
+    ]
+  },
+  {
+    "id": "sacs",
+    "name": "SACS",
+    "operator": "Angola Cables",
+    "legs": [
+      [[13.23, -8.83], [-38.52, -3.73]]
+    ]
+  },
+  {
+    "id": "sail",
+    "name": "SAIL",
+    "operator": "Camtel / China Unicom",
+    "legs": [
+      [[9.91, 2.94], [-38.52, -3.73]]
+    ]
+  },
+  {
+    "id": "marea",
+    "name": "MAREA",
+    "operator": "Microsoft / Meta / Telxius",
+    "legs": [
+      [[-75.98, 36.85], [-2.99, 43.38]]
+    ]
+  },
+  {
+    "id": "dunant",
+    "name": "Dunant",
+    "operator": "Google",
+    "legs": [
+      [[-75.98, 36.85], [-1.95, 46.72]]
+    ]
+  },
+  {
+    "id": "grace-hopper",
+    "name": "Grace Hopper",
+    "operator": "Google",
+    "legs": [
+      [[-72.87, 40.76], [-11.50, 48.20]],
+      [[-11.50, 48.20], [-4.55, 50.83]],
+      [[-11.50, 48.20], [-2.99, 43.38]]
+    ]
+  },
+  {
+    "id": "amitie-transatlantic",
+    "name": "Amitié",
+    "operator": "Meta / Microsoft / Amazon / Aqua Comms",
+    "legs": [
+      [[-70.95, 42.46], [-12.00, 49.00]],
+      [[-12.00, 49.00], [-4.55, 50.83]],
+      [[-12.00, 49.00], [-1.22, 44.87]]
+    ]
+  },
+  {
+    "id": "havfrue-transatlantic",
+    "name": "Havfrue / AEC-2",
+    "operator": "Aqua Comms / Google / Meta",
+    "legs": [
+      [[-74.03, 40.16], [-16.00, 56.50]],
+      [[-16.00, 56.50], [-9.22, 54.21]],
+      [[-16.00, 56.50], [8.20, 55.77]],
+      [[-16.00, 56.50], [8.00, 58.14]]
+    ]
+  },
+  {
+    "id": "exa-express",
+    "name": "EXA Express",
+    "operator": "EXA Infrastructure",
+    "legs": [
+      [[-63.57, 44.65], [-8.48, 51.90], [-3.00, 51.22]]
+    ]
+  },
+  {
+    "id": "cam-ring",
+    "name": "CAM Ring",
+    "operator": "MEO",
+    "legs": [
+      [[-9.14, 38.72], [-25.67, 37.74], [-16.91, 32.64], [-9.14, 38.72]]
+    ]
+  },
+  {
+    "id": "alaska-united",
+    "name": "Alaska United",
+    "operator": "GCI",
+    "legs": [
+      [[-122.33, 47.61], [-149.90, 61.22]]
+    ]
+  },
+  {
+    "id": "arcos-1",
+    "name": "ARCOS-1",
+    "operator": "Liberty Networks",
+    "legs": [
+      [[-80.19, 25.76], [-77.35, 25.05], [-66.11, 18.47], [-75.48, 10.39], [-79.90, 9.36], [-86.85, 21.16], [-80.19, 25.76]]
+    ]
+  },
+  {
+    "id": "firmina",
+    "name": "Firmina",
+    "operator": "Google",
+    "legs": [
+      [[-78.89, 33.69], [-46.41, -24.01], [-54.95, -34.97], [-56.69, -36.48]]
+    ]
+  },
+  {
+    "id": "monet",
+    "name": "Monet",
+    "operator": "Google / Algar / Angola Cables / Antel",
+    "legs": [
+      [[-80.07, 26.36], [-38.52, -3.73], [-46.41, -24.01]]
+    ]
+  },
+  {
+    "id": "brusa",
+    "name": "BRUSA",
+    "operator": "Telxius",
+    "legs": [
+      [[-75.98, 36.85], [-66.11, 18.47], [-38.52, -3.73], [-43.17, -22.97]]
+    ]
+  },
+  {
+    "id": "curie",
+    "name": "Curie",
+    "operator": "Google",
+    "legs": [
+      [[-118.43, 33.92], [-79.56, 8.95], [-71.62, -33.04]]
+    ]
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral",
+    "operator": "Telxius / América Móvil",
+    "legs": [
+      [[-90.82, 13.92], [-80.96, -2.21], [-76.87, -12.27], [-70.31, -18.48], [-71.62, -33.04]]
+    ]
+  },
+  {
+    "id": "sam-1-trunk",
+    "name": "SAm-1",
+    "operator": "Telxius",
+    "legs": [
+      [[-80.07, 26.36], [-66.11, 18.47], [-38.52, -3.73], [-43.17, -22.97], [-46.33, -23.97], [-56.69, -36.48]],
+      [[-71.62, -33.04], [-76.87, -12.27], [-80.91, -2.29], [-77.08, 3.88], [-79.56, 8.95]]
+    ]
+  },
+  {
+    "id": "malbec",
+    "name": "Malbec",
+    "operator": "Meta / V.tal",
+    "legs": [
+      [[-43.17, -22.97], [-46.41, -24.01], [-56.69, -36.48]]
+    ]
+  },
+  {
+    "id": "greenland-connect",
+    "name": "Greenland Connect",
+    "operator": "Tusass",
+    "legs": [
+      [[-20.13, 63.53], [-46.04, 60.72], [-51.74, 64.18], [-53.96, 48.22]]
+    ]
+  }
+]

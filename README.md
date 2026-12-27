@@ -1,0 +1,35 @@
+# Roughly Here
+
+**Live:** [roughlyhere.com](https://roughlyhere.com)
+
+Finds roughly where you are using only how long servers around the world take to answer — no GPS, no IP lookup. Everything runs in your browser on a 3D WebGL globe of undersea cables (with an automatic 2D canvas fallback).
+
+![Roughly Here locating a simulated visitor in Tokyo](screenshots/desktop.png)
+
+## How it works
+
+1. Your browser sends lightweight `HEAD` requests to ~56 staged servers picked from 238 commercial cloud endpoints across 43 countries.
+2. Light in fiber travels at ~200 km/ms, so each round-trip time puts a hard upper bound on your distance from that server. You must lie inside every circle.
+3. Within the overlap, the estimator solves jointly for your location and your connection's fixed local delay (like a GPS clock offset).
+
+Typical accuracy on broadband in well-covered regions is **~50–250 km**. VPNs locate the exit node, Starlink locates the ground station, mobile networks locate the carrier exit, and browser timer coarsening (e.g. Firefox RFP) widens the rings.
+
+See [docs/MATH.md](docs/MATH.md) for the full equations, cable-routing model, and calibration pipeline.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run typecheck  # src/ and functions/
+npm test
+npm run build      # static site in dist/
+```
+
+Set `VITE_SITE_URL` in `.env.local` before building for your own domain, or add your own HTTPS anchors in `src/anchors/own.json`.
+
+**URL switches:** `?sim=Tokyo` · `?sim=Tokyo&vpn=Amsterdam` · `?2d` · `?lang=ja` (`en`, `ja`, `zh-Hans`, `zh-Hant`, `ko`) · `?debug` · `?debug&all`
+
+## Privacy
+
+No cookies, no server-side location logging. All measurements and share cards stay in your browser. Pressing **Compare with GPS** uses the device position locally only (and can be excluded from share cards).

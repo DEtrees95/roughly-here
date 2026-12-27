@@ -1,0 +1,54 @@
+{
+  "name": "roughly-here",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc -p functions/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check-anchors": "node scripts/check-anchors.mjs scripts/anchor-candidates.json --write src/anchors/public.json",
+    "verify-anchors": "node scripts/verify-anchors-global.mjs",
+    "build-cables": "node scripts/build-cable-trunks.mjs && node scripts/build-network.mjs",
+    "data": "node scripts/fetch-cables.mjs && node scripts/build-cable-trunks.mjs && node scripts/build-land.mjs && node scripts/build-borders.mjs && node scripts/build-network.mjs && node scripts/build-people.mjs && node scripts/build-og-globe.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "jpeg-js": "^0.4.4",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.1.2",
+    "us-atlas": "^3.0.1",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2"
+  },
+  "description": "Finds where you are from network delay alone, on a 3D globe of the undersea cables.",
+  "author": "Gage Berghoff <https://github.com/GBerghoff>",
+  "homepage": "https://roughlyhere.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GBerghoff/roughly-here.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GBerghoff/roughly-here/issues"
+  },
+  "keywords": [
+    "geolocation",
+    "latency",
+    "networking",
+    "threejs",
+    "webgl",
+    "submarine-cables",
+    "typescript"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/data/*",
+    "/apple-touch-icon.png",
+    "/favicon-48.png",
+    "/favicon.ico",
+    "/favicon.svg"
+  ]
+}

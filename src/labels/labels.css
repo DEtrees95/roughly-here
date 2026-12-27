@@ -1,0 +1,79 @@
+.sol-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--sol-sans, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sol-lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  line-height: 1;
+  will-change: transform;
+  /* dark halo keeps names readable over land, cables and the heat */
+  text-shadow: 0 0 3px #111418, 0 0 3px #111418, 0 0 6px #111418;
+}
+
+.sol-lab-bigCountry,
+.sol-lab-country,
+.sol-lab-state {
+  margin: -0.5em 0 0 0;
+  translate: -50% 0;
+  letter-spacing: 0.1em;
+}
+
+:lang(ja) .sol-lab-bigCountry,
+:lang(ja) .sol-lab-country,
+:lang(ja) .sol-lab-state,
+:lang(zh-Hans) .sol-lab-bigCountry,
+:lang(zh-Hans) .sol-lab-country,
+:lang(zh-Hans) .sol-lab-state,
+:lang(zh-Hant) .sol-lab-bigCountry,
+:lang(zh-Hant) .sol-lab-country,
+:lang(zh-Hant) .sol-lab-state,
+:lang(ko) .sol-lab-bigCountry,
+:lang(ko) .sol-lab-country,
+:lang(ko) .sol-lab-state {
+  letter-spacing: 0;
+}
+
+.sol-lab-bigCountry {
+  font-size: 12px;
+  font-weight: 600;
+  color: #d3d8de;
+}
+
+.sol-lab-country {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c5cbd3;
+}
+
+.sol-lab-state {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8f99a8;
+}
+
+.sol-lab-city {
+  margin: -0.5em 0 0 -2.5px;
+  font-size: 11px;
+  color: #dce0e5;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sol-lab-city::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #dce0e5;
+  box-shadow: 0 0 0 1.5px #111418;
+  flex: none;
+}

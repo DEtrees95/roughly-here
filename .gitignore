@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.env.local
+.env.*.local
+.dev.vars
+*.log
+.DS_Store
+# recordings are large; attach them to posts or releases instead
+screenshots/*.mp4

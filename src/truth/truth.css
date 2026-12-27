@@ -1,0 +1,58 @@
+.sol-truth-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.sol-truth-pins[hidden],
+.sol-truth-pin[hidden] {
+  display: none;
+}
+
+.sol-truth-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(17, 20, 24, 0.88);
+  font-family: var(--sol-sans, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+}
+
+.sol-truth-pin.is-gps {
+  border: 1px solid rgba(92, 224, 154, 0.65);
+  color: #7ee3ac;
+}
+
+.sol-truth-pin.is-est {
+  border: 1px solid rgba(243, 236, 221, 0.45);
+  color: #f3ecdd;
+}
+
+.sol-truth-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ae38e;
+  flex: none;
+}
+
+.sol-truth-pin-ring {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  flex: none;
+}
