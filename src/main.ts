@@ -10,6 +10,7 @@ import {
   ANCHORS,
   CITIES,
   estimate,
+  estimateWithoutCityBonus,
   runSimulation,
   resolveTrueLocation,
   setNetwork,
@@ -53,6 +54,7 @@ import type {
 //   ?lang=<code>    display language override (en | ja | zh-Hans | zh-Hant | ko)
 //   ?debug          adds "Copy measurements" to the Share menu
 const query = new URLSearchParams(location.search);
+const neutral = query.get('plan') === 'dach' && query.get('modell') === 'de' && !query.has('all');
 const force2d = query.has('2d');
 if (query.has('sim')) {
   simParams.mode = 'simulated';
@@ -726,7 +728,7 @@ async function boot() {
           ui.setProgress(runDone, total);
         },
         // the IP location check needs a small backend to read the visitor's IP; not built yet
-        onDone: (all, est) => finish(all, est, false),
+        onDone: (all, est) => finish(all, neutral && est ? estimateWithoutCityBonus(all) : est, false),
       });
     } else {
       setNoteMode(true);
@@ -889,7 +891,7 @@ async function boot() {
     onViewportOffset: (fraction) => view.setVerticalOffset(fraction),
   });
   uiRef = ui;
-  if (query.get('plan') === 'dach' && simParams.mode !== 'simulated') mountDach(uiRoot, () => finalResult);
+  if (query.get('plan') === 'dach' && simParams.mode !== 'simulated') mountDach(uiRoot, () => finalResult, () => truth, neutral);
   ui.setHistory(runHistory);
   onLang(() => {
     setStatusKey(statusKey);
