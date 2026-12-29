@@ -1,8 +1,10 @@
+import { addCityComparison } from './cityComparison';
+import { cityLabel } from './i18n';
 import type { Estimate, PingResult } from './types';
 import { haversineKm } from './geo';
 import { estimate } from './estimator';
 
-export function mountDach(root: HTMLElement, read: () => { results: PingResult[], estimate: Estimate } | null) {
+export function mountDach(root: HTMLElement, read: () => { results: PingResult[], estimate: Estimate } | null, reference: Parameters<typeof addCityComparison>[2]) {
   const header = root.querySelector('.sol-brand')?.parentElement;
   if (!header) return;
   const css = document.createElement('style');
@@ -19,7 +21,9 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
   #regional-dialog summary{cursor:pointer;padding:14px 0;color:#9ad5ff}
   #regional-dialog iframe{display:block;width:100%;height:62dvh;border:0}
   #regional-dialog button:disabled{opacity:.55}
-  #regional-dialog output{display:block;color:#a6eada}
+  #regional-dialog label{display:block;margin:10px 0}
+  #regional-dialog input{box-sizing:border-box;display:block;width:100%;font:inherit;margin:5px 0;color:#e2eef8;background:#0a1320;border:1px solid #546d82;border-radius:6px;padding:8px}
+  #regional-dialog output{white-space:pre-line;margin-top:12px;display:block;color:#a6eada}
   @media(max-width:600px){#regional-open{margin:3px 0;padding:5px 8px}#regional-dialog{padding:0 12px 12px}}
   `;
   document.head.append(css);
@@ -38,6 +42,7 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
     <details><summary>Österreich · 16 Kandidaten und Simulationen</summary>
     <p>Die Kandidaten sind für echte Messungen noch gesperrt. Exoscale Wien ist bereits im bestehenden Messnetz.</p>
     </details>`;
+  addCityComparison(box,read,reference);
   document.body.append(box);
   box.querySelector('button')!.onclick = () => box.close();
   const details = box.querySelector('details')!;
@@ -61,13 +66,13 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
     else {
       const names: Record<string,string> = {Germany:'DE',Austria:'AT',Switzerland:'CH'};
       const rows = current.results.filter(r=>names[r.anchor.country]).sort((a,b)=>a.rttMs-b.rttMs);
-      paragraph(rows.length+' DACH-Ziele von '+current.results.length+' Antworten');
+      paragraph(rows.filter(r=>r.anchor.country==='Germany').length+' Ziele in Deutschland · '+rows.length+' DACH-Ziele von '+current.results.length+' Antworten');
       for (const r of rows) {
         const line = document.createElement('div');
         line.className = 'line';
         const ms = document.createElement('strong');
         ms.textContent = r.rttMs.toFixed(1)+' ms';
-        line.append(names[r.anchor.country]+' · '+r.anchor.city+' · '+(r.anchor.provider ?? r.anchor.id),ms);
+        line.append(names[r.anchor.country]+' · '+cityLabel(r.anchor.city)+' · '+(r.anchor.provider ?? r.anchor.id),ms);
         data.append(line);
       }
       const rest = current.results.filter(r=>r.anchor.country!=='Austria');
