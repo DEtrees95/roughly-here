@@ -28,7 +28,7 @@ it('compares paired synthetic routing scenarios using the unchanged estimator', 
       [48.21,16.37],[47.27,11.4],[47.38,8.54],[46.2,6.14]];
     for (const scenario of ['normal','Frankfurt+12','Exoscale+9','east+6']) {
       const errors: number[][] = [[],[]];
-      for (const [lat,lon] of cities) for (let seed=1;seed<=5;seed++) {
+      for (const [lat,lon] of cities) for (let seed=6;seed<=15;seed++) {
         const pos = {lat,lon};
         const rng = mulberry32(seed);
         const delay = (a: Anchor) =>
@@ -53,9 +53,25 @@ it('compares paired synthetic routing scenarios using the unchanged estimator', 
       }
       const summary = errors.map(row => {
         row.sort((a,b)=>a-b);
-        return [Math.round((row[19]+row[20])/2),Math.round(row[37])];
+        return [Math.round((row[39]+row[40])/2),Math.round(row[75])];
       });
       console.log('DACH-Benchmark',scenario,'global vs regional [median,p95] km',JSON.stringify(summary));
     }
   } finally { setNetwork(null); setPeople(null); }
-}, 120000);
+}, 240000);
+
+it('preserves the round-trip bound, endpoint uncertainty and surface cap', () => {
+  const anchor = { ...pool[0], uncertaintyKm: 30 };
+  // RTT = 4 ms -> 2 ms each way as a one-way time budget, v_max = 205.2 km/ms.
+  expect(toPingResult(anchor, 4).maxKm).toBeCloseTo(440.4, 8);
+  expect(toPingResult(anchor, 4).maxKm - toPingResult({...anchor,uncertaintyKm:0},4).maxKm).toBeCloseTo(30,8);
+  expect(toPingResult(anchor, 500).maxKm).toBeCloseTo(Math.PI * 6371, 7);
+  for (const distance of [10,100,500,1200]) {
+    const direct = 2 * distance / 200;
+    for (const extra of [0,2,12,25]) {
+      const result = toPingResult(anchor,direct+extra);
+      expect(result.maxKm).toBeGreaterThanOrEqual(distance + 30);
+      expect(result.likelyKm).toBeLessThanOrEqual(result.maxKm);
+    }
+  }
+});
