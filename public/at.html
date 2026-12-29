@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Österreich · Roughly Here</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:24px clamp(16px,5vw,55px) 48px;background:#0d1722;color:#edf4fc;font:16px/1.5 system-ui,sans-serif}
+nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,b,th{font-size:13px;letter-spacing:.05em}nav{padding-bottom:18px;border-bottom:1px solid #354658}a{color:#8ed6ff}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.12;letter-spacing:-.04em;margin:28px 0 12px}h2{font-size:23px;margin:0}p,summary{color:#c3d0df}section{margin-top:30px}
+article{background:#152638;padding:clamp(14px,3vw,26px);border:1px solid #354658;border-radius:16px;margin-top:22px}
+select,input{font:inherit;background:#0d1722;color:inherit;padding:9px;border:1px solid #60809a;border-radius:7px;max-width:100%}
+button{color:#c2d7ed;background:transparent;font:inherit;border:0;padding:7px 10px;cursor:pointer;border-radius:7px}button[aria-pressed=true]{background:#92eddb;color:#0d1722}
+.bar{background:#283d51;height:11px;border-radius:8px;overflow:hidden}.bar div{height:100%;background:#79bafa;border-radius:8px}.item:last-child .bar div{background:#92eddb}
+.item{margin:17px 0}.item strong{font-variant-numeric:tabular-nums}small{color:#aec1d6}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:11px 6px;border-bottom:1px solid #304459}td:last-child{text-align:right;font-variant-numeric:tabular-nums}th:last-child{text-align:right}summary{cursor:pointer}details{margin-top:16px}
+@media(max-width:500px){table{font-size:13px}th{font-size:11px}td{overflow-wrap:anywhere}input{width:100%}}
+</style></head>
+<body><nav>ROUGHLY HERE &nbsp; / &nbsp; DACH <a href="./?plan=dach&amp;debug">Zur DACH-Messung ↗</a></nav>
+<main><h1>Österreich im Vergleich</h1>
+<p>Wie stark hilft ein breiter verteiltes Messnetz? Wir vergleichen dieselben simulierten Verbindungen an neun Orten in Österreich. Die zusätzlichen Server sind Modellannahmen. Diese Seite sendet keine Messanfragen.</p>
+<article><div class="row"><h2>Standortfehler</h2><div><button aria-pressed="true" id="med">Median</button><button aria-pressed="false" id="tail">95. Perzentil</button></div></div>
+<p><select aria-label="Routing-Szenario" id="scenario"><option>Grundmodell</option><option>Wien mit 8 ms Zusatzverzögerung</option><option>Westlich von 14° Ost mit 6 ms Zusatzverzögerung</option></select></p>
+<div id="bars" aria-live="polite"></div><small id="explain"></small>
+<details><summary>Wie wurden die Werte berechnet?</summary>
+<p>Pro Szenario vergleichen wir 45 Fälle aus neun Bundesländern mit je fünf Zufallsstarts. Für alle drei Varianten bleiben die simulierten Laufzeiten der bestehenden Ziele gleich. Die vier zusätzlichen Ziele liegen entweder alle in Wien oder verteilt in Innsbruck, Salzburg, Linz und Graz. Für sie setzen wir jeweils 50 km Standortunsicherheit an.</p>
+<p>Die Balken zeigen die Luftlinie zwischen Schätzung und Referenzort. Der Median ist der 23., das 95. Perzentil der 43. von 45 aufsteigend sortierten Fehlern. Die Stichprobe ist klein. Die Werte sind keine Vorhersage für einen bestimmten Anschluss oder Anbieter.</p>
+<a href="https://github.com/detrees95/roughly-here/actions/runs/52537036402">Prüflauf auf GitHub</a></details></article>
+<section><div class="row"><h2>Messpunkte in Prüfung</h2><input id="filter" type="search" placeholder="Ort, Anbieter oder ID" aria-label="Messpunkte filtern"></div>
+<p>Keiner der 16 Kandidaten ist für Live-Messungen freigeschaltet. Für A1 liegt nur eine historische ID vor. Bei allen fehlen unabhängige Bestätigungen des Antwortorts, der technischen Eignung und der zulässigen Nutzung.</p>
+<table><thead><tr><th>Ort</th><th>Anbieter</th><th>Speedtest-ID</th></tr></thead><tbody id="sites"></tbody></table>
+<p id="count" aria-live="polite"></p>
+<small>Quellen &nbsp; <a href="https://linuxspeedtest.com/servers/austria/">Österreich</a> · <a href="https://linuxspeedtest.com/servers/austria/vienna/">Wien</a> · <a href="https://gist.github.com/autos/6f11ffa74a414fa58d4587a77d1f7ea7">A1-Archiv</a></small></section></main>
+<script>
+const data=[[[46,193],[40,193],[44,193]],[[46,193],[132,198],[40,193]],[[273,356],[273,344],[276,357]]];
+const sites=[['Wien','A1 Telekom Austria','6260 (historisch)'],['Wien','Magenta Telekom',69855],['Wien','Hutchison Drei',1738],['Wien','netcup',60470],['Salzburg','Salzburg AG',75085],['Salzburg','PR-Link',55259],['Linz','LIWEST',818],['Linz','Energie AG',73500],['Gmunden','Energie AG',5476],['Graz','Citycom',3645],['Innsbruck','Innsbrucker Kommunalbetriebe',63259],['Kufstein','KufNet',5662],['Landeck','tirolnet',59234],['Klagenfurt','AMA netwoRX',72709],['Wels','ITandTEL',3840],['Schruns','Montafonerbahn',73841]];
+const el=id=>document.getElementById(id);
+let metric=0;
+function draw(){
+const values=data[el('scenario').selectedIndex].map(row=>row[metric]);
+const max=Math.max(...data.flat().map(row=>row[metric]),1);
+el('bars').innerHTML=values.map((v,i)=>'<div class="item"><div class="row"><span>'+['DACH bisher','+ 4 in Wien','+ 4 regional verteilt'][i]+'</span><strong>'+v+' km</strong></div><div class="bar"><div style="width:'+100*v/max+'%"></div></div></div>').join('');
+el('explain').textContent=(metric?'95 % der Fehler liegen bei oder unter diesem Wert.':'Die Hälfte der Fehler liegt bei oder unter diesem Wert.')+' Kleinere Werte sind besser.';
+['med','tail'].forEach((id,i)=>el(id).setAttribute('aria-pressed',String(i===metric)));
+}
+el('med').onclick=()=>{metric=0;draw()};el('tail').onclick=()=>{metric=1;draw()};el('scenario').onchange=draw;draw();
+function filterRows(){const list=sites.filter(row=>row.join(' ').toLowerCase().includes(el('filter').value.trim().toLowerCase()));el('sites').innerHTML=list.map(row=>'<tr><td>'+row.join('</td><td>')+'</td></tr>').join('');el('count').textContent=list.length+' von '+sites.length+' Kandidaten'}
+el('filter').oninput=filterRows;filterRows();
+</script></body></html>
