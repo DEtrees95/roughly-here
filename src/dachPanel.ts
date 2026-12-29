@@ -42,10 +42,10 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
     <details><summary>Österreich · 16 Kandidaten und Simulationen</summary>
     <p>Die Kandidaten sind für echte Messungen noch gesperrt. Exoscale Wien ist bereits im bestehenden Messnetz.</p>
     </details>`;
-  addCityComparison(box,read,reference);
   document.body.append(box);
   box.querySelector('button')!.onclick = () => box.close();
   const details = box.querySelector('details')!;
+  addCityComparison(box,read,reference);
   details.ontoggle = () => {
     if (!details.open || details.querySelector('iframe')) return;
     const frame = document.createElement('iframe');
@@ -75,7 +75,7 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
         paragraph(label+' · '+pin.lat.toFixed(3)+'°, '+pin.lon.toFixed(3)+'°'+
           (gps ? ' · '+haversineKm(pin,gps).toFixed(1)+' km zum Gerätestandort' : ''));
       }
-      if (!gps) paragraph('Mit „Mit GPS prüfen“ auf der Karte kannst du beide Abweichungen lokal vergleichen.');
+      if (!gps) paragraph('Wähle auf der Karte „Mit GPS prüfen“, um beide Abweichungen lokal zu vergleichen.');
       const names: Record<string,string> = {Germany:'DE',Austria:'AT',Switzerland:'CH'};
       const rows = current.results.filter(r=>names[r.anchor.country]).sort((a,b)=>a.rttMs-b.rttMs);
       paragraph(rows.filter(r=>r.anchor.country==='Germany').length+' Ziele in Deutschland · '+rows.length+' DACH-Ziele von '+current.results.length+' Antworten');
