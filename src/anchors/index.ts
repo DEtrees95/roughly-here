@@ -12,4 +12,4 @@ import ownAnchors from './own.json';
 export const LIVE_ANCHORS: Anchor[] = [
   ...(ownAnchors as Anchor[]).map((a) => ({ ...a, kind: 'own' as const })),
   ...(publicAnchors as Anchor[]).map((a) => ({ ...a, kind: 'public' as const })),
-];
+].filter(a => !a.url || new URL(a.url).hostname.toLowerCase().replace(/\.$/, '') !== 'br-gru-1.linodeobjects.com');
