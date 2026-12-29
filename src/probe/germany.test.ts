@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest';
 import { LIVE_ANCHORS } from '../anchors';
 import { haversineKm } from '../geo';
-import { estimate, mulberry32, simulateRtt, toPingResult, setNetwork, setPeople, decodePeople, tuning } from '../estimator';
+import { estimate, estimateWithoutCityBonus, mulberry32, simulateRtt, toPingResult, setNetwork, setPeople, decodePeople, tuning } from '../estimator';
 import { createNetwork, type NetworkFile } from '../network';
 import network from '../../public/data/network.json';
 import people from '../../public/data/people.json';
@@ -55,9 +55,15 @@ it('compares the population prior on matched DACH connections', () => {
         cases.push({region:groups[i<32 ? Math.floor(i/8) : i<36 ? 4 : 5],profile,data:measure(),pos});
       }
     }
+    const check = cases[0].data;
+    const baseline = estimate(check);
+    const trial = estimateWithoutCityBonus(check);
+    expect(tuning.peopleBonus).toBe(old);
+    expect(estimate(check).center).toEqual(baseline.center);
     for (const bonus of [old,0]) {
       tuning.peopleBonus=bonus;
       setPeople(peopleGrid);
+      if (bonus === 0) expect(estimate(check).center).toEqual(trial.center);
       const rows = cases.map(({pos,data,region,profile})=>{
         const est=estimate(data);
         const km=haversineKm(pos,est.center);
