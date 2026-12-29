@@ -3,51 +3,80 @@ name: Deploy Roughly Here
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: [CI]
+    branches: [test/dach-routing]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.id == github.event.repository.id))
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: stable
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || 'test/dach-routing' }}
+          path: trial
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Hauptseite erstellen
+        working-directory: stable
+        env:
+          VITE_SITE_URL: https://detrees95.github.io/roughly-here
+        run: |
+          npm ci
+          npm run build -- --base=/roughly-here/
+      - name: Testseite erstellen
+        working-directory: trial
+        env:
+          VITE_SITE_URL: https://detrees95.github.io/roughly-here/test
+        run: |
+          npm ci
+          npm run build -- --base=/roughly-here/test/
+      - name: Beide Seiten zusammenstellen und Pfade prüfen
+        run: |
+          mkdir stable/dist/test
+          cp -R trial/dist/. stable/dist/test/
+          grep -q '/roughly-here/assets/' stable/dist/index.html
+          grep -q '/roughly-here/test/assets/' stable/dist/test/index.html
+          test -s stable/dist/test/data/network.json
+          test -s stable/dist/test/data/people.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: stable/dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Node.js installieren
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Abhängigkeiten installieren
-        run: npm ci
-
-      - name: Website erstellen
-        run: npm run build -- --base=/roughly-here/
-        env:
-          VITE_SITE_URL: https://detrees95.github.io/roughly-here
-
-      - name: GitHub Pages konfigurieren
-        uses: actions/configure-pages@v6
-
-      - name: Website hochladen
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./dist
-
-      - name: Website veröffentlichen
-        id: deployment
+      - uses: actions/configure-pages@v6
+      - id: deployment
         uses: actions/deploy-pages@v5
