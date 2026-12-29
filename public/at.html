@@ -29,6 +29,7 @@ button{color:#c2d7ed;background:transparent;font:inherit;border:0;padding:7px 10
 <p id="count" aria-live="polite"></p>
 <small>Quellen &nbsp; <a href="https://linuxspeedtest.com/servers/austria/">Österreich</a> · <a href="https://linuxspeedtest.com/servers/austria/vienna/">Wien</a> · <a href="https://gist.github.com/autos/6f11ffa74a414fa58d4587a77d1f7ea7">A1-Archiv</a></small></section></main>
 <script>
+if(new URLSearchParams(location.search).has('embedded')) document.querySelector('nav').remove();
 const data=[[[46,193],[40,193],[44,193]],[[46,193],[132,198],[40,193]],[[273,356],[273,344],[276,357]]];
 const sites=[['Wien','A1 Telekom Austria','6260 (historisch)'],['Wien','Magenta Telekom',69855],['Wien','Hutchison Drei',1738],['Wien','netcup',60470],['Salzburg','Salzburg AG',75085],['Salzburg','PR-Link',55259],['Linz','LIWEST',818],['Linz','Energie AG',73500],['Gmunden','Energie AG',5476],['Graz','Citycom',3645],['Innsbruck','Innsbrucker Kommunalbetriebe',63259],['Kufstein','KufNet',5662],['Landeck','tirolnet',59234],['Klagenfurt','AMA netwoRX',72709],['Wels','ITandTEL',3840],['Schruns','Montafonerbahn',73841]];
 const el=id=>document.getElementById(id);
