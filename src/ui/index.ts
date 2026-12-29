@@ -1,3 +1,4 @@
+import { cityLabel } from '../i18n';
 // HUD overlay: wordmark, live ping log, result card, VPN verdict, globe controls, and legend.
 import './ui.css';
 import type { Estimate, PingResult, TruthState, UIHandle, UIHandlers, VpnVerdict } from '../types';
@@ -402,7 +403,7 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
     if (tightestResult) {
       const range =
         tightestResult.maxKm >= WHOLE_GLOBE_KM ? t().wholeGlobeShort : `≤ ${formatDist(tightestResult.maxKm)} ${units()}`;
-      logSummary.textContent = `${base} · ${tightestResult.anchor.city} ${range}`;
+      logSummary.textContent = `${base} · ${cityLabel(tightestResult.anchor.city)} ${range}`;
     } else {
       logSummary.textContent = base;
     }
@@ -415,7 +416,7 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
     card.classList.toggle('is-collapsed', resultCollapsed);
     resultToggle.setAttribute('aria-expanded', String(!resultCollapsed));
     resultMini.textContent = lastEstimate
-      ? `${formatKm(reachKm(lastEstimate))} ${units()} · ${lastEstimate.nearestCity.name}`
+      ? `${formatKm(reachKm(lastEstimate))} ${units()} · ${cityLabel(lastEstimate.nearestCity.name)}`
       : '';
     if (resultCollapsed && resultMini.textContent) {
       resultToggle.removeAttribute('aria-label');
@@ -520,10 +521,10 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
       heroAfterEl.textContent = '';
       return;
     }
-    const suffix = formatCountrySuffix(e.nearestCity.name, e.nearestCity.country);
+    const suffix = formatCountrySuffix(cityLabel(e.nearestCity.name), e.nearestCity.country);
     const parts = t().heroPlaceParts(Boolean(suffix));
     heroBeforeEl.textContent = parts.before;
-    cityEl.textContent = e.nearestCity.name;
+    cityEl.textContent = cityLabel(e.nearestCity.name);
     countryEl.textContent = suffix;
     heroAfterEl.textContent = parts.after;
   }
@@ -537,10 +538,10 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
     const pinItem = el('span', 'sol-breakdown-item');
     if (e.nearestCityKm > 15) {
       const dir = localizeDir(compassDirection(e.nearestCity, e.center));
-      const parts = s.pinFarParts(formatDist(e.nearestCityKm), units(), dir, e.nearestCity.name);
+      const parts = s.pinFarParts(formatDist(e.nearestCityKm), units(), dir, cityLabel(e.nearestCity.name));
       pinItem.append(parts.before, el('b', 'sol-breakdown-val', parts.val), parts.after);
     } else {
-      const parts = s.pinNearParts(e.nearestCity.name);
+      const parts = s.pinNearParts(cityLabel(e.nearestCity.name));
       pinItem.append(parts.before, el('b', 'sol-breakdown-val', parts.val), parts.after);
     }
     const radItem = el('span', 'sol-breakdown-item');
@@ -555,7 +556,7 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
     tightestRow?.classList.remove('is-tightest');
     tightestRow = row;
     row.classList.add('is-tightest');
-    tightestCity.textContent = result.anchor.city;
+    tightestCity.textContent = cityLabel(result.anchor.city);
     tightestResult = result;
     tightestKm.textContent =
       result.maxKm >= WHOLE_GLOBE_KM ? t().wholeGlobe : `≤ ${formatDist(result.maxKm)} ${units()}`;
@@ -564,14 +565,14 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
 
   function createPingRow(result: PingResult, isNew: boolean): HTMLLIElement {
     const row = el('li', isNew ? 'sol-ping is-new' : 'sol-ping');
-    const place = formatPlace(result.anchor.city, result.anchor.country);
+    const place = formatPlace(cityLabel(result.anchor.city), result.anchor.country);
     const host = anchorHost(result.anchor);
     const btn = el('button', 'sol-ping-btn', undefined, {
       type: 'button',
       title: host ? `${t().flyToTitle(place)} · ${host}` : t().flyToTitle(place),
     });
     const nameWrap = el('span', 'sol-ping-name');
-    const name = el('span', 'sol-ping-city', result.anchor.city);
+    const name = el('span', 'sol-ping-city', cityLabel(result.anchor.city));
     nameWrap.append(name);
     if (host) nameWrap.append(el('span', 'sol-ping-host', host));
     const rtt = el('span', 'sol-ping-rtt');
@@ -631,7 +632,7 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
         sortByFastest();
         if (!listHovered) list.scrollTop = 0;
         if (lastEstimate) {
-          const place = formatPlace(lastEstimate.nearestCity.name, lastEstimate.nearestCity.country);
+          const place = formatPlace(cityLabel(lastEstimate.nearestCity.name), lastEstimate.nearestCity.country);
           srAnnounce.textContent = t().srComplete(formatKm(reachKm(lastEstimate)), units(), place);
         }
       }
@@ -903,7 +904,7 @@ export function createUI(root: HTMLElement, handlers: UIHandlers): UIHandle {
       const row = rowsById.get(result.anchor.id);
       if (row) {
         renderRowContent(row, result);
-        const place = formatPlace(result.anchor.city, result.anchor.country);
+        const place = formatPlace(cityLabel(result.anchor.city), result.anchor.country);
         const host = anchorHost(result.anchor);
         row.querySelector('.sol-ping-btn')?.setAttribute('title', host ? `${s.flyToTitle(place)} · ${host}` : s.flyToTitle(place));
       }
