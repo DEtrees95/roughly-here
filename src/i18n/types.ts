@@ -1,4 +1,4 @@
-export type Locale = 'en' | 'ja' | 'zh-Hans' | 'zh-Hant' | 'ko';
+export type Locale = 'de' | 'en' | 'ja' | 'zh-Hans' | 'zh-Hant' | 'ko';
 export type CompassDir = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
 
 export interface ShareItemCopy {
