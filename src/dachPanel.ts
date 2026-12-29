@@ -35,10 +35,6 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
   box.innerHTML = `
     <div class="line top"><h2 id="regional-title">DACH &amp; Diagnose</h2><button type="button" autofocus>Schließen</button></div>
     <h3>Deine Messung</h3><div id="regional-data"></div>
-    <h3>Quad9 und Proton · freiwilliger HTTPS-Test</h3>
-    <p>Nur beim Klick kontaktiert dein Browser die gewählte Website einmal ohne Cookies. Der Anbieter sieht deine öffentliche IP-Adresse. Gemessen wird die Dauer einer HEAD-Anfrage einschließlich möglicher Weiterleitungen. Der HTTP-Status ist im Browser nicht prüfbar.</p>
-    <p>Diese Zeiten sagen nichts über deinen aktiven DNS-Resolver oder den VPN-Standort aus. Sie fließen nicht in die Schätzung ein.</p>
-    <div id="regional-checks"></div>
     <details><summary>Österreich · 16 Kandidaten und Simulationen</summary>
     <p>Die Kandidaten sind für echte Messungen noch gesperrt. Exoscale Wien ist bereits im bestehenden Messnetz.</p>
     </details>`;
@@ -52,33 +48,6 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
     frame.src = './at.html?embedded';
     details.append(frame);
   };
-  for (const [label,url] of [['Quad9','https://quad9.net/'],['Proton','https://proton.me/']]) {
-    const row = document.createElement('div');
-    row.className = 'line';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label + ' testen';
-    const out = document.createElement('output');
-    out.textContent = new URL(url).hostname;
-    row.append(out,button);
-    box.querySelector('#regional-checks')!.append(row);
-    button.onclick = async () => {
-      button.disabled = true;
-      out.textContent = 'Anfrage läuft …';
-      const controller = new AbortController();
-      const timer = setTimeout(()=>controller.abort(),6000);
-      try {
-        const start = performance.now();
-        await fetch(url,{mode:'no-cors',method:'HEAD',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
-        out.textContent = new URL(url).hostname + ' · ' + Math.round(performance.now()-start) + ' ms';
-      } catch {
-        out.textContent = 'Keine Messung möglich';
-      } finally {
-        clearTimeout(timer);
-        setTimeout(()=>{button.disabled=false;},10000);
-      }
-    };
-  }
   open.onclick = () => {
     const data = box.querySelector<HTMLElement>('#regional-data')!;
     const current = read();
@@ -88,7 +57,7 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
       p.textContent = msg;
       data.append(p);
     };
-    if (!current) paragraph('Starte „Find me“ auf der Weltkarte und öffne diesen Bereich nach Abschluss erneut. Hier erscheinen deine DACH-Laufzeiten und der Einfluss der österreichischen Ziele.');
+    if (!current) paragraph('Starte die Standortmessung auf der Weltkarte und öffne diesen Bereich nach Abschluss erneut. Hier erscheinen deine DACH-Laufzeiten und der Einfluss der österreichischen Ziele.');
     else {
       const names: Record<string,string> = {Germany:'DE',Austria:'AT',Switzerland:'CH'};
       const rows = current.results.filter(r=>names[r.anchor.country]).sort((a,b)=>a.rttMs-b.rttMs);
@@ -106,6 +75,25 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
       else if (rest.length>=4) {
         const delta = haversineKm(current.estimate.center,estimate(rest).center);
         paragraph('Ohne die österreichischen Antworten verschiebt sich der Pin um '+delta.toFixed(1)+' km. Das ist die Änderung der Schätzung, kein Maß für den tatsächlichen Fehler.');
+      }
+      const providers = [...new Set(rows.map(r=>r.anchor.provider).filter(Boolean))];
+      if (providers.length && current.results.length >= 8) {
+        const compare = document.createElement('button');
+        compare.textContent = 'Einfluss der Anbieter prüfen';
+        compare.onclick = async () => {
+          compare.disabled = true;
+          for (const provider of providers) {
+            await new Promise<void>(resolve => requestAnimationFrame(()=>resolve()));
+            if (!box.open || !compare.isConnected) return;
+            const subset = current.results.filter(r=>r.anchor.provider!==provider);
+            if (subset.length < 4) continue;
+            const shift = haversineKm(current.estimate.center,estimate(subset).center);
+            paragraph('Ohne '+provider+' weltweit verschiebt sich der Pin um '+shift.toFixed(1)+' km.');
+          }
+          compare.remove();
+        };
+        data.append(compare);
+        paragraph('Eine große Verschiebung zeigt eine starke Abhängigkeit von diesen Daten. Sie beweist keinen Routingfehler. Der ursprüngliche Pin bleibt erhalten.');
       }
     }
     box.showModal();
