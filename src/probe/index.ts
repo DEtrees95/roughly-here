@@ -178,6 +178,7 @@ async function timeOnce(url: string, parentSignal: AbortSignal, timeoutMs = TIME
     await fetch(full, {
       method: 'HEAD',
       mode: 'no-cors',
+      redirect: 'error', // Never attribute another HTTP destination to this site.
       cache: 'no-store',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
