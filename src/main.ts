@@ -1,3 +1,4 @@
+import { mountDach } from './dachPanel';
 // Integration. Owns the frame loop and wires the modules together.
 import { createGlobe } from './globe';
 import { decideRenderCadence } from './globe/pacer';
@@ -888,6 +889,7 @@ async function boot() {
     onViewportOffset: (fraction) => view.setVerticalOffset(fraction),
   });
   uiRef = ui;
+  if (query.get('plan') === 'dach' && simParams.mode !== 'simulated') mountDach(uiRoot, () => finalResult);
   ui.setHistory(runHistory);
   onLang(() => {
     setStatusKey(statusKey);
