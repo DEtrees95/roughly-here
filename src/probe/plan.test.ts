@@ -112,6 +112,10 @@ describe('the plan of which servers to ask', () => {
     }
   });
 
+  it('keeps the reported São Paulo host out of every live plan', () => {
+    expect(LIVE_ANCHORS.some(a => a.url && new URL(a.url).hostname.replace(/\.$/, '') === 'br-gru-1.linodeobjects.com')).toBe(false);
+  });
+
   it('excludes high-risk AV-flagged TLDs from live anchors', () => {
     for (const a of LIVE_ANCHORS) {
       const host = new URL(a.url!).hostname.toLowerCase();
