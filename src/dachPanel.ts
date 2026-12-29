@@ -2,9 +2,9 @@ import { addCityComparison } from './cityComparison';
 import { cityLabel } from './i18n';
 import type { Estimate, PingResult } from './types';
 import { haversineKm } from './geo';
-import { estimate } from './estimator';
+import { estimate, estimateWithoutCityBonus } from './estimator';
 
-export function mountDach(root: HTMLElement, read: () => { results: PingResult[], estimate: Estimate } | null, reference: Parameters<typeof addCityComparison>[2]) {
+export function mountDach(root: HTMLElement, read: () => { results: PingResult[], estimate: Estimate } | null, reference: Parameters<typeof addCityComparison>[2], neutral: boolean) {
   const header = root.querySelector('.sol-brand')?.parentElement;
   if (!header) return;
   const css = document.createElement('style');
@@ -62,8 +62,20 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
       p.textContent = msg;
       data.append(p);
     };
+    paragraph(neutral ? 'Aktiv: Deutschland-Test ohne Siedlungsbonus.' : 'Aktiv: DACH mit Siedlungsbonus.');
     if (!current) paragraph('Starte die Standortmessung auf der Weltkarte und öffne diesen Bereich nach Abschluss erneut. Hier erscheinen deine DACH-Laufzeiten und der Einfluss der österreichischen Ziele.');
     else {
+      const fit = neutral ? estimateWithoutCityBonus : estimate;
+      const alternate = (neutral ? estimate : estimateWithoutCityBonus)(current.results);
+      const gps = reference();
+      const normalPin = neutral ? alternate.center : current.estimate.center;
+      const trialPin = neutral ? current.estimate.center : alternate.center;
+      paragraph('Gleiche Laufzeiten, zwei Modelle. Abstand der Pins: '+haversineKm(normalPin,trialPin).toFixed(1)+' km.');
+      for (const [label,pin] of [['Standard',normalPin],['Ohne Siedlungsbonus',trialPin]] as const) {
+        paragraph(label+' · '+pin.lat.toFixed(3)+'°, '+pin.lon.toFixed(3)+'°'+
+          (gps ? ' · '+haversineKm(pin,gps).toFixed(1)+' km zum Gerätestandort' : ''));
+      }
+      if (!gps) paragraph('Mit „Mit GPS prüfen“ auf der Karte kannst du beide Abweichungen lokal vergleichen.');
       const names: Record<string,string> = {Germany:'DE',Austria:'AT',Switzerland:'CH'};
       const rows = current.results.filter(r=>names[r.anchor.country]).sort((a,b)=>a.rttMs-b.rttMs);
       paragraph(rows.filter(r=>r.anchor.country==='Germany').length+' Ziele in Deutschland · '+rows.length+' DACH-Ziele von '+current.results.length+' Antworten');
@@ -78,7 +90,7 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
       const rest = current.results.filter(r=>r.anchor.country!=='Austria');
       if (rest.length === current.results.length) paragraph('Keine Antwort aus Österreich.');
       else if (rest.length>=4) {
-        const delta = haversineKm(current.estimate.center,estimate(rest).center);
+        const delta = haversineKm(current.estimate.center,fit(rest).center);
         paragraph('Ohne die österreichischen Antworten verschiebt sich der Pin um '+delta.toFixed(1)+' km. Das ist die Änderung der Schätzung, kein Maß für den tatsächlichen Fehler.');
       }
       const providers = [...new Set(rows.map(r=>r.anchor.provider).filter(Boolean))];
@@ -92,7 +104,7 @@ export function mountDach(root: HTMLElement, read: () => { results: PingResult[]
             if (!box.open || !compare.isConnected) return;
             const subset = current.results.filter(r=>r.anchor.provider!==provider);
             if (subset.length < 4) continue;
-            const shift = haversineKm(current.estimate.center,estimate(subset).center);
+            const shift = haversineKm(current.estimate.center,fit(subset).center);
             paragraph('Ohne '+provider+' weltweit verschiebt sich der Pin um '+shift.toFixed(1)+' km.');
           }
           compare.remove();
