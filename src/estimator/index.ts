@@ -1274,3 +1274,18 @@ export function runSimulation(opts: {
     },
   };
 }
+
+// Only swap the prior for this synchronous final fit. Regional anchor selection
+// uses the standard estimate in both arms of the paired experiment.
+export function estimateWithoutCityBonus(results: PingResult[]): Estimate {
+  const saved = tuning.peopleBonus;
+  const grid = coarsePrior;
+  try {
+    tuning.peopleBonus = 0;
+    coarsePrior = null;
+    return estimate(results);
+  } finally {
+    tuning.peopleBonus = saved;
+    coarsePrior = grid;
+  }
+}
