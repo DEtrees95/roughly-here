@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, test/dach-routing]
   pull_request:
     branches: [main]
 
@@ -24,5 +24,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npx vitest run src/probe/dach.test.ts --reporter=verbose
       - run: npm test
       - run: npm run build
