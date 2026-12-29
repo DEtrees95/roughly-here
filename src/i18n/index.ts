@@ -1,3 +1,4 @@
+import { de } from './de';
 import { en } from './en';
 import { ja } from './ja';
 import { ko } from './ko';
@@ -8,6 +9,7 @@ import type { CompassDir, Locale, Strings } from './types';
 export type { CompassDir, Locale, Strings };
 
 export const LANG_OPTIONS: readonly { value: Locale; short: string; label: string }[] = [
+  { value: 'de', short: 'DE', label: 'Deutsch' },
   { value: 'en', short: 'EN', label: 'English' },
   { value: 'ja', short: '日本語', label: '日本語' },
   { value: 'zh-Hans', short: '简体', label: '简体中文' },
@@ -16,6 +18,7 @@ export const LANG_OPTIONS: readonly { value: Locale; short: string; label: strin
 ];
 
 const DICTS: Record<Locale, Strings> = {
+  de,
   en,
   ja,
   'zh-Hans': zhHans,
@@ -24,13 +27,14 @@ const DICTS: Record<Locale, Strings> = {
 };
 
 const KEY = 'sol-lang';
-const VALID = new Set<Locale>(['en', 'ja', 'zh-Hans', 'zh-Hant', 'ko']);
+const VALID = new Set<Locale>(['de', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'ko']);
 
 export function normalizeLocale(raw: string | null | undefined): Locale | null {
   if (!raw) return null;
   const trimmed = raw.trim();
   if (VALID.has(trimmed as Locale)) return trimmed as Locale;
   const lower = trimmed.toLowerCase();
+  if (lower.startsWith('de-') || lower === 'de') return 'de';
   if (lower.startsWith('ja')) return 'ja';
   if (lower.startsWith('ko')) return 'ko';
   if (
@@ -65,7 +69,7 @@ function initial(): Locale {
       // ignore malformed URL
     }
   }
-  return readSavedLang() ?? 'en';
+  return readSavedLang() ?? (normalizeLocale(navigator.language) === 'de' ? 'de' : 'en');
 }
 
 function syncHtmlLang(locale: Locale): void {
@@ -119,7 +123,7 @@ export function canvasFontStack(locale: Locale = current): string {
 
 /**
  * Detects a matching non-English browser language solely to highlight the language switcher.
- * Never auto-switches away from English so visitors never suspect locale-based geolocation.
+ * The display language is never used for estimation.
  */
 export function suggestedLang(langs?: readonly string[]): Locale | null {
   if (current !== 'en') return null;
@@ -221,5 +225,10 @@ export function formatCountrySuffix(city: string, rawCountry: string): string {
 }
 
 export function formatPlace(city: string, rawCountry: string): string {
-  return `${city}${formatCountrySuffix(city, rawCountry)}`;
+  return `${cityLabel(city)}${formatCountrySuffix(city, rawCountry)}`;
+}
+
+const germanCities: Record<string,string> = { Hanover:'Hannover', Cologne:'Köln', Munich:'München',Nuremberg:'Nürnberg',Vienna:'Wien',Zurich:'Zürich',Geneva:'Genf',Warsaw:'Warschau',Milan:'Mailand',Turin:'Turin',Prague:'Prag',Brussels:'Brüssel',Copenhagen:'Kopenhagen',Strasbourg:'Straßburg' };
+export function cityLabel(city:string):string {
+  return current === 'de' ? (germanCities[city] ?? city) : city;
 }
