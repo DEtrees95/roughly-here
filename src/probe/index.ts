@@ -1,3 +1,4 @@
+import { dachScouts } from './dach';
 // Live measurement: times real HTTP requests from this browser to each anchor.
 import type { Anchor, Estimate, PingResult, SimulationRun } from '../types';
 import { estimate, toPingResult } from '../estimator';
@@ -20,6 +21,7 @@ const BURST_MIN_SAMPLES = 4;
 const BURST_MAX_SAMPLES = 8;
 
 export interface LiveOptions {
+  dach?: boolean;
   anchors: Anchor[];
   /** Optional prior run results to accumulate onto (keeps fastest RTT per anchor). */
   seed?: PingResult[];
@@ -507,7 +509,8 @@ export function runLive(opts: LiveOptions): SimulationRun {
       return;
     }
     opts.onStage?.('scouts');
-    await ask([...own, ...pickSpread(remaining.filter((a) => a.kind !== 'own'), SCOUTS)]);
+    const pool = remaining.filter(a => a.kind !== 'own');
+    await ask([...own, ...(opts.dach ? dachScouts(pool) : pickSpread(pool, SCOUTS))]);
     if (opts.askAll) return void (await ask(remaining.slice()));
     if (NEAR_ROUNDS.length > 0 && !cancelled && last && remaining.length > 0) {
       opts.onStage?.('nearby');
