@@ -688,6 +688,7 @@ async function boot() {
         anchors: LIVE_ANCHORS,
         seed: seed ?? undefined,
         askAll: query.has('all'),
+        dach: query.get('plan') !== 'global' && !query.has('all'),
         onPing,
         onFail() {
           total = Math.max(0, total - 1);
