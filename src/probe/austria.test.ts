@@ -5,7 +5,7 @@ import { estimate, mulberry32, simulateRtt, toPingResult, setNetwork, setPeople,
 import { createNetwork, type NetworkFile } from '../network';
 import network from '../../public/data/network.json';
 import people from '../../public/data/people.json';
-import { pickNear, SCOUTS, NEAR_ROUNDS } from './plan';
+import { pickNear, NEAR_ROUNDS } from './plan';
 import { dachScouts } from './dach';
 import type { Anchor } from '../types';
 
