@@ -88,6 +88,7 @@ self.addEventListener('message', async (ev: MessageEvent<WorkerMessage>) => {
     await fetch(full, {
       method: 'HEAD',
       mode: 'no-cors',
+      redirect: 'error', // Never attribute another HTTP destination to this site.
       cache: 'no-store',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
