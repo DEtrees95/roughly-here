@@ -50,6 +50,7 @@ describe('i18n', () => {
   });
 
   it('normalizes browser languages and keeps zh-Hant and zh-Hans separate', () => {
+    for (const tag of ['de-DE','de-AT','de-CH']) expect(normalizeLocale(tag)).toBe('de');
     expect(normalizeLocale('ja-JP')).toBe('ja');
     expect(normalizeLocale('ko-KR')).toBe('ko');
     expect(normalizeLocale('zh-TW')).toBe('zh-Hant');
@@ -149,7 +150,7 @@ describe('i18n', () => {
     expect(tw.findMoreOn.after).toBe('');
     expect(tw.aboutInspiredBy.after).toBe('');
 
-    for (const locale of ['en', 'ja', 'zh-Hans', 'zh-Hant', 'ko'] as const) {
+    for (const locale of ['de', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'ko'] as const) {
       setLang(locale);
       const s = t();
       const vpn = s.vpnRuledOutParts('1,200', 'km');
